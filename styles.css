@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+:root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --secondary: #0f172a;
+    --surface: #ffffff;
+    --surface-soft: #f3f7fb;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --line: #d6e1eb;
+    --shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="dark"] {
+    --primary: #2dd4bf;
+    --primary-dark: #14b8a6;
+    --secondary: #e2e8f0;
+    --surface: #0f172a;
+    --surface-soft: #111827;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --line: #334155;
+    --shadow: 0 16px 36px rgba(2, 6, 23, 0.45);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    color: var(--text-main);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+body.page-ready {
+    opacity: 1;
+}
+
+body.page-leave {
+    opacity: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+    font-family: "DM Serif Display", Georgia, serif;
+}
+
+.auth-page {
+    background:
+        radial-gradient(circle at 20% 15%, rgba(15, 118, 110, 0.2) 0, rgba(15, 118, 110, 0) 32%),
+        radial-gradient(circle at 80% 85%, rgba(14, 116, 144, 0.16) 0, rgba(14, 116, 144, 0) 28%),
+        linear-gradient(140deg, #f5fafc, #e9f2f9 45%, #f8fbfd);
+}
+
+[data-theme="dark"] .auth-page {
+    background:
+        radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.2) 0, rgba(45, 212, 191, 0) 36%),
+        radial-gradient(circle at 80% 85%, rgba(15, 23, 42, 0.32) 0, rgba(15, 23, 42, 0) 30%),
+        linear-gradient(140deg, #020617, #0b1120 45%, #111827);
+}
+
+.auth-card {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    border-radius: 1.1rem;
+    animation: rise-in 550ms ease-out;
+}
+
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .dashboard-card,
+[data-theme="dark"] .dashboard-hero {
+    color: var(--text-main);
+}
+
+.form-control {
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    min-height: 46px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .form-control {
+    background-color: #0b1220;
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: #64748b;
+}
+
+.form-control:focus {
+    border-color: rgba(15, 118, 110, 0.6);
+    box-shadow: 0 0 0 0.25rem rgba(15, 118, 110, 0.14);
+}
+
+.btn {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.btn-brand {
+    border: 0;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), #0891b2);
+    box-shadow: 0 12px 24px rgba(8, 145, 178, 0.2);
+}
+
+.btn-brand:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, var(--primary-dark), #0e7490);
+    box-shadow: 0 14px 28px rgba(15, 118, 110, 0.28);
+}
+
+.brand-icon {
+    color: var(--primary);
+}
+
+.text-link {
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+[data-theme="dark"] .text-link {
+    color: #5eead4;
+}
+
+.text-link:hover {
+    color: #0c4a46;
+    text-decoration: underline;
+    text-decoration-color: #0c4a46;
+}
+
+.dashboard-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(180deg, #eff5fa 0%, #f8fbfd 38%, #f4f8fc 100%);
+}
+
+[data-theme="dark"] .dashboard-page {
+    background: linear-gradient(180deg, #020617 0%, #0b1120 38%, #111827 100%);
+}
+
+.dashboard-navbar {
+    background: linear-gradient(100deg, #0f172a, #0b3d53);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.16);
+}
+
+.dashboard-hero {
+    border: 1px solid rgba(15, 118, 110, 0.14);
+    background: linear-gradient(120deg, #ffffff 0%, #f2f8fd 100%);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .dashboard-hero {
+    border-color: rgba(94, 234, 212, 0.18);
+    background: linear-gradient(120deg, #0f172a 0%, #111827 100%);
+}
+
+.dashboard-card {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    border-radius: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1030;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+}
+
+.strength-meter .progress {
+    height: 0.5rem;
+}
+
+.form-control.is-invalid,
+.was-validated .form-control:invalid {
+    border-color: #dc3545;
+}
+
+.form-control.is-valid,
+.was-validated .form-control:valid {
+    border-color: #198754;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .auth-card .card-body {
+        padding: 1.25rem;
+    }
+
+    .dashboard-hero {
+        padding: 1.25rem;
+    }
+}
